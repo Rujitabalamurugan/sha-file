@@ -1,0 +1,68 @@
+Environments
+/venv/
+pycache/
+*.pyc
+*.pyo
+
+Database
+/instance/securehash.db
+
+Uploads and Reports
+/temp_uploads/
+
+Security (Flask Secret Key, Environment variables)
+.env
+
+eof
+
+### B. Why is this important?
+
+* **`/venv/`:** Your friends will create their *own* virtual environments. You don't need to share yours.
+* **`/instance/securehash.db`:** This file contains all the user accounts and hash history you created. **Never share the database file**, especially one with user data.
+* **`/temp_uploads/`:** This is for temporary files created during hashing; it should always be empty when shared.
+
+---
+
+## 2. Initialize and Commit to Git
+
+Open your terminal, navigate to the project root (`C:\SecureHash_Integrity_Tool>`), and execute these commands:
+
+1.  **Initialize Git:** Start tracking your project changes.
+    ```bash
+    git init
+    ```
+
+2.  **Add All Files:** Stage all your Python, HTML, CSS, JS files, and your new `.gitignore`.
+    ```bash
+    git add .
+    ```
+
+3.  **Commit Changes:** Save the current state of the project with a descriptive message.
+    ```bash
+    git commit -m "Initial commit: SecureHash Integrity Tool MVP"
+    ```
+
+---
+
+## 3. Push to GitHub
+
+### A. Create a Repository on GitHub
+
+1.  Go to **GitHub.com** and log in.
+2.  Click the **+** icon in the top right corner and select **New repository**.
+3.  Name it (e.g., `SecureHash-Integrity-Tool`).
+4.  Set the visibility to **Public** (so your friends can access it).
+5.  Click **Create repository**.
+
+### B. Connect Local Repository to GitHub
+
+After creating the repository on the website, GitHub will give you instructions. Use these two commands in your terminal:
+
+1.  **Link Local to Remote:** (Replace `YOUR_USERNAME` with your actual GitHub username.)
+    ```bash
+    git remote add origin https://github.com/YOUR_USERNAME/SecureHash-Integrity-Tool.git
+    ```
+
+2.  **Push the Code:** Push your committed code to the `main` branch on GitHub.
+    ```bash
+    git push -u origin main

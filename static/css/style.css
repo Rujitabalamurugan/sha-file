@@ -1,0 +1,43 @@
+/* Custom Styles for SecureHash Tool */
+body {
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    margin-bottom: 20px;
+}
+
+/* Drag and Drop Zone Styling */
+#drop-zone {
+    border: 3px dashed #007bff;
+    padding: 50px 20px;
+    text-align: center;
+    cursor: pointer;
+    background-color: #e9f5ff;
+    transition: all 0.2s ease-in-out;
+}
+
+#drop-zone.drag-over {
+    background-color: #cce5ff;
+    border-color: #0056b3;
+    transform: scale(1.02);
+}
+
+#batch-results-table {
+    margin-top: 30px;
+}
+
+.match-status {
+    color: green;
+    font-weight: bold;
+}
+
+.mismatch-status {
+    color: red;
+    font-weight: bold;
+}
+
+/* Flash Messages */
+.alert {
+    margin-top: 15px;
+}

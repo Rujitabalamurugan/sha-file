@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Batch File Hashing{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Batch Hashing & Integrity Check</h2>
+
+    <form id="batch-form" method="POST" action="{{ url_for('batch_upload') }}" enctype="multipart/form-data">
+        <!-- Feature 1: Drag-and-Drop Zone -->
+        <div id="drop-zone" class="mb-4">
+            <p class="lead">Drag and Drop Files Here</p>
+            <p class="text-muted">(Includes data files and optional pre-existing .sha1 checksum files)</p>
+            <input type="file" id="file-input" name="files[]" multiple style="display: none;">
+        </div>
+
+        <button type="submit" id="batch-submit-btn" class="btn btn-primary w-100" style="display:none;">
+            Compute Hashes
+        </button>
+        
+        <!-- Hidden input to store batch results for reporting -->
+        <input type="hidden" id="results-data" name="results_data">
+
+        <!-- Download Report button - initially hidden -->
+        <button type="button" class="btn btn-info mt-3" id="download-report-btn" style="display:none;">
+            Download TXT Report
+        </button>
+    </form>
+
+    <!-- Results Table -->
+    <div id="batch-results-table" class="mt-5" style="display:none;">
+        <h4 class="mb-3">Results</h4>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Filename</th>
+                    <th>Computed SHA-1</th>
+                    <th>Expected Hash</th>
+                    <th>Status</th>
+                    <!-- ADDED: New column for automatic download -->
+                    <th>Action</th> 
+                </tr>
+            </thead>
+            <tbody id="batch-results-body">
+                <!-- Results populated by drag_drop.js -->
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Setup Download Report Button handler
+    document.addEventListener('DOMContentLoaded', function() {
+        const downloadBtn = document.getElementById('download-report-btn');
+        const resultsDataInput = document.getElementById('results-data');
+        const resultsTable = document.getElementById('batch-results-table');
+        
+        // Logic to show/hide the download button when results appear
+        const observer = new MutationObserver(function(mutations) {
+            if (resultsTable.style.display !== 'none') {
+                downloadBtn.style.display = 'block';
+            } else {
+                downloadBtn.style.display = 'none';
+            }
+        });
+        observer.observe(resultsTable, { attributes: true, attributeFilter: ['style'] });
+        
+        // Handle download on button click
+        downloadBtn.addEventListener('click', function() {
+            // Create a temporary form to submit the results data to the download route
+            const tempForm = document.createElement('form');
+            tempForm.method = 'POST';
+            tempForm.action = '{{ url_for("download_report") }}';
+            
+            const hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'results_data';
+            hiddenInput.value = resultsDataInput.value;
+            
+            tempForm.appendChild(hiddenInput);
+            document.body.appendChild(tempForm);
+            tempForm.submit();
+            document.body.removeChild(tempForm);
+        });
+    });
+</script>
+<script src="{{ url_for('static', filename='js/drag_drop.js') }}"></script>
+{% endblock %}

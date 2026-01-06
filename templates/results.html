@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Hashing Results</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h4>Computed Hashes</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Filename/Input</th>
+                        <th>Computed SHA-1 Digest</th>
+                        <th>Verification Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.filename }}</td>
+                        <td><code class="text-break">{{ result.computed_hash }}</code></td>
+                        {% set status_class = 'match-status' if result.verified == 'MATCH' else 'mismatch-status' if result.verified == 'MISMATCH' else 'text-muted' %}
+                        <td class="{{ status_class }}">
+                            {{ result.verified }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Go Back</a>
+    </div>
+
+</div>
+{% endblock %}
